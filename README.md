@@ -10,6 +10,8 @@ baseline PCA, genes marcadores e relatório gerado automaticamente.
 
 Desafio "Visualização de Grupos Celulares por Expressão Gênica" da formação de Machine Learning
 da [Rocketseat](https://app.rocketseat.com.br/projects/desenvolvimento-de-ia-t-sne).
+Auditoria da resolução oficial, com evidências, em
+[`docs/auditoria-oficial.md`](docs/auditoria-oficial.md).
 
 ## O achado principal
 
@@ -124,6 +126,7 @@ pip install -e ".[dev]"
 
 python -m celulas_tsne                 # gera figuras, CSVs e reports/relatorio.md
 python -m celulas_tsne --perplexity 50
+python -m celulas_tsne --perplexidades 2,5,10,20,30,40,50   # varredura customizada
 pytest && ruff check .
 ```
 

@@ -16,7 +16,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   execuções e distância de Procrustes.
 - Genes marcadores por tipo celular (média padronizada).
 - Relatório em Markdown, 7 figuras e 4 CSVs versionados.
-- 38 testes cobrindo schema, preparo, embedding, métricas, marcadores e CLI.
+- 39 testes cobrindo schema, preparo, embedding, métricas, marcadores e CLI.
+- `--perplexidades` para varredura customizada (inclusive densa, como a da resolução oficial).
+- `docs/auditoria-oficial.md` com evidências da comparação com o notebook da Rocketseat.
 
 ## [0.1.0] - 2026-12-14
 

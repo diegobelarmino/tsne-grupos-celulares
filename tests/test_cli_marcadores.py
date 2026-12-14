@@ -81,6 +81,27 @@ class TestCli:
         assert "silhueta=" in saida
         assert "relatório:" in saida
 
+    def test_main_com_perplexidades_customizadas(self, tmp_path, capsys):
+        codigo = main(
+            [
+                "--raiz",
+                str(tmp_path),
+                "--dados",
+                str(DADOS),
+                "--perplexidades",
+                "10,20",
+                "--sem-figuras",
+            ]
+        )
+        assert codigo == 0
+        linhas = (
+            (tmp_path / "reports" / "metricas_perplexity.csv")
+            .read_text(encoding="utf-8")
+            .strip()
+            .splitlines()
+        )
+        assert len(linhas) == 3  # cabeçalho + 2 perplexities
+
     def test_main_com_arquivo_invalido(self, tmp_path, capsys):
         assert main(["--raiz", str(tmp_path), "--dados", "nao_existe.csv"]) == 2
         assert "erro" in capsys.readouterr().out

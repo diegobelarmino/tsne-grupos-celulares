@@ -149,6 +149,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--perplexity", type=float, default=PERPLEXIDADE_PADRAO, help="Perplexity entregue."
     )
+    parser.add_argument(
+        "--perplexidades",
+        help="Lista separada por vírgula para a varredura (ex.: 2,5,10,20,30,40,50).",
+    )
     parser.add_argument("--sem-figuras", action="store_true", help="Não gera as figuras.")
     return parser
 
@@ -160,10 +164,18 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as saida:
         return int(saida.code or 0)
     try:
+        perplexidades = PERPLEXIDADES
+        if args.perplexidades:
+            perplexidades = tuple(
+                float(valor)
+                for valor in args.perplexidades.replace(";", ",").split(",")
+                if valor.strip()
+            )
         resumo_final = executar(
             dados=args.dados,
             raiz=args.raiz,
             perplexity_padrao=args.perplexity,
+            perplexidades=perplexidades,
             figuras=not args.sem_figuras,
         )
     except (ValueError, OSError) as erro:
