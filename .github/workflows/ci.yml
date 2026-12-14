@@ -40,4 +40,4 @@ jobs:
         run: pytest
 
       - name: Pipeline completa
-        run: python -m celulas_tsne --sem-figuras --raiz /tmp/projeto
+        run: python -m celulas_tsne --sem-figuras --raiz /tmp/projeto --dados data/celulas.csv
